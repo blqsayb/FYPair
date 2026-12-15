@@ -1,0 +1,161 @@
+/* Hallmark · genre: playful · macrostructure: Workbench · theme: studied-DNA (source: image)
+ * paper oklch(98.8% 0.004 290) · accent oklch(50% 0.19 282) · display: Plus Jakarta Sans · body: IBM Plex Sans · outlier: JetBrains Mono
+ * studied: yes · DNA-source: image (user reference) · design-system: design.md · designed-as-app
+ * audience: FSKM students, lecturers, FYP coordinator · use case: FYP supervision & progress
+ * axes: paper=airy-light / display=rounded-sans / accent=royal-violet
+ */
+
+:root {
+    /* -- paper, surfaces & ambient wash (cool lavender-tinted white, hue ~290) */
+    --color-paper:          oklch(98.8% 0.004 290);  /* airy main canvas */
+    --color-surface:        oklch(99.6% 0.002 290);  /* crisp elevated card / active pill */
+    --color-rail-bg:        oklch(96.6% 0.012 292);  /* soft lavender sidebar top */
+    --color-rail-wash:      oklch(95.8% 0.020 332);  /* subtle blush-lavender lower wash */
+    --color-topbar-wash:    oklch(96.4% 0.018 334);  /* subtle right-edge topbar wash */
+    --color-paper-2:        oklch(96.0% 0.009 290);  /* recessed subtle surface */
+    --color-paper-3:        oklch(92.8% 0.012 290);  /* pressed / secondary hover */
+
+    /* -- ink --------------------------------------------------------------- */
+    --color-ink:            oklch(20% 0.018 282);    /* deep charcoal ink & primary CTA */
+    --color-ink-hover:      oklch(29% 0.018 282);
+    --color-ink-2:          oklch(38% 0.015 282);    /* body copy */
+    --color-ink-3:          oklch(52% 0.013 282);    /* muted labels & metadata */
+    --color-graphite:       oklch(21% 0.018 282);
+    --color-graphite-ink:   oklch(95% 0.006 290);
+
+    /* -- rules & borders --------------------------------------------------- */
+    --color-rule:           oklch(91.2% 0.010 290);  /* soft hairline */
+    --color-rule-2:         oklch(84.5% 0.013 290);  /* input / secondary border */
+    --color-neutral-border: oklch(20% 0.018 282 / 10%);
+
+    /* -- single signal accent: royal violet-indigo (<=5% viewport) --------- */
+    --color-accent:         oklch(50% 0.19 282);
+    --color-accent-hover:   oklch(44% 0.19 282);
+    --color-accent-ink:     oklch(98.8% 0.004 290);
+    --color-accent-soft:    oklch(93.5% 0.032 286);
+    --color-accent-border:  oklch(50% 0.19 282 / 24%);
+    --color-accent-text:    oklch(43% 0.18 282);
+    --color-focus:          oklch(54% 0.19 282);
+    --color-spinner-track:  oklch(98.8% 0.004 290 / 35%);
+
+    /* -- five harmonized pastel card tints --------------------------------- */
+    --pastel-sky-bg:          oklch(93.8% 0.034 252);
+    --pastel-sky-border:      oklch(86.5% 0.052 252);
+    --pastel-sky-ink:         oklch(38% 0.125 255);
+
+    --pastel-peach-bg:        oklch(94.4% 0.038 68);
+    --pastel-peach-border:    oklch(87.2% 0.055 68);
+    --pastel-peach-ink:       oklch(42% 0.115 58);
+
+    --pastel-lavender-bg:     oklch(93.8% 0.036 292);
+    --pastel-lavender-border: oklch(86.5% 0.054 292);
+    --pastel-lavender-ink:    oklch(40% 0.145 286);
+
+    --pastel-mint-bg:         oklch(94.5% 0.038 175);
+    --pastel-mint-border:     oklch(86.5% 0.055 175);
+    --pastel-mint-ink:        oklch(37% 0.105 172);
+
+    --pastel-rose-bg:         oklch(94.2% 0.034 18);
+    --pastel-rose-border:     oklch(87.0% 0.052 18);
+    --pastel-rose-ink:        oklch(42% 0.14 18);
+
+    /* -- semantic states --------------------------------------------------- */
+    --color-ok:             oklch(47% 0.13 162);
+    --color-ok-text:        var(--pastel-mint-ink);
+    --color-ok-soft:        var(--pastel-mint-bg);
+    --color-ok-border:      var(--pastel-mint-border);
+
+    --color-warn:           oklch(55% 0.13 68);
+    --color-warn-text:      var(--pastel-peach-ink);
+    --color-warn-soft:      var(--pastel-peach-bg);
+    --color-warn-border:    var(--pastel-peach-border);
+
+    --color-danger:         oklch(52% 0.16 20);
+    --color-danger-text:    var(--pastel-rose-ink);
+    --color-danger-soft:    var(--pastel-rose-bg);
+    --color-danger-border:  var(--pastel-rose-border);
+
+    /* -- timetable slot borders -------------------------------------------- */
+    --color-tt-open-border:  oklch(50% 0.14 175 / 50%);
+    --color-tt-mine-border:  oklch(50% 0.17 286 / 45%);
+    --color-tt-other-border: oklch(20% 0.018 282 / 14%);
+
+    /* -- fonts (2+1 rule: Plus Jakarta Sans + IBM Plex Sans + JetBrains Mono) */
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-body:    'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-outlier: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+    /* -- type scale (fluid) ------------------------------------------------ */
+    --text-xs:   0.75rem;
+    --text-sm:   0.875rem;
+    --text-base: 1rem;
+    --text-lg:   1.125rem;
+    --text-xl:   1.25rem;
+    --text-2xl:  clamp(1.375rem, 1.15rem + 0.9vw, 1.65rem);
+    --text-3xl:  clamp(1.65rem, 1.35rem + 1.4vw, 2.15rem);
+    --text-4xl:  clamp(2rem, 1.5rem + 2.2vw, 3rem);
+
+    /* -- spacing (4pt scale) ----------------------------------------------- */
+    --space-3xs: 0.25rem;
+    --space-2xs: 0.5rem;
+    --space-xs:  0.75rem;
+    --space-sm:  1rem;
+    --space-md:  1.5rem;
+    --space-lg:  2rem;
+    --space-xl:  3rem;
+    --space-2xl: 4.5rem;
+    --space-3xl: 6.5rem;
+
+    /* -- rules, soft-modern radii & elevation ------------------------------ */
+    --rule-hairline: 1px solid var(--color-rule);
+    --rule-strong:   1px solid var(--color-rule-2);
+    --radius-none:   0;
+    --radius-xs:     6px;
+    --radius-sm:     10px;
+    --radius-md:     14px;
+    --radius-lg:     18px;
+    --radius-pill:   999px;
+
+    --shadow-1:    0 1px 3px oklch(22% 0.025 285 / 5%), 0 1px 2px oklch(22% 0.025 285 / 3%);
+    --shadow-pill: 0 2px 10px oklch(22% 0.03 285 / 7%), 0 1px 2px oklch(22% 0.02 285 / 4%);
+    --shadow-2:    0 10px 30px oklch(22% 0.03 285 / 8%), 0 2px 6px oklch(22% 0.02 285 / 4%);
+    --shadow-btn:  0 1px 3px oklch(20% 0.02 282 / 14%);
+
+    /* -- z-index scale ----------------------------------------------------- */
+    --z-base:    1;
+    --z-sticky:  20;
+    --z-overlay: 40;
+
+    /* -- motion ------------------------------------------------------------ */
+    --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-fast:    120ms;
+    --dur-base:    200ms;
+    --dur-slow:    360ms;
+}
+
+/* Tailwind v4 theme mapping — single-source from :root tokens above. */
+@theme {
+    --color-paper:       var(--color-paper);
+    --color-surface:     var(--color-surface);
+    --color-paper-2:     var(--color-paper-2);
+    --color-paper-3:     var(--color-paper-3);
+    --color-ink:         var(--color-ink);
+    --color-ink-2:       var(--color-ink-2);
+    --color-ink-3:       var(--color-ink-3);
+    --color-rule:        var(--color-rule);
+    --color-accent:      var(--color-accent);
+    --color-accent-ink:  var(--color-accent-ink);
+    --color-accent-soft: var(--color-accent-soft);
+    --color-accent-text: var(--color-accent-text);
+    --color-danger:      var(--color-danger);
+    --color-danger-soft: var(--color-danger-soft);
+    --color-warn:        var(--color-warn);
+    --color-warn-soft:   var(--color-warn-soft);
+    --color-ok:          var(--color-ok);
+    --color-ok-soft:     var(--color-ok-soft);
+    --font-display:      var(--font-display);
+    --font-body:         var(--font-body);
+    --font-outlier:      var(--font-outlier);
+}
